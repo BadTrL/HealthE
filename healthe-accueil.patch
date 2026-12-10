@@ -1,0 +1,941 @@
+From 0c04a45d8448290b8d05036102d0ff3dfbf68604 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 24 Nov 2026 22:38:57 +0000
+Subject: [PATCH 1/2] =?UTF-8?q?Renomme=20l'appli=20en=20HealthE=20(nom=20a?=
+ =?UTF-8?q?ffich=C3=A9=20iOS/Android,=20id=20Android)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01DQbQnd14KB4mpH4QspypVg
+---
+ android/app/build.gradle.kts             | 2 +-
+ android/app/src/main/AndroidManifest.xml | 2 +-
+ ios/Runner/Info.plist                    | 4 ++--
+ lib/app.dart                             | 2 +-
+ lib/ui2/onboarding/splash.dart           | 2 +-
+ 5 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+index 1d57e4f..4117f9d 100644
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -63,7 +63,7 @@ android {
+ 
+     defaultConfig {
+         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+-        applicationId = "wtf.openstrap.openstrap_edge"
++        applicationId = "com.badtrl.healthe"
+         // You can update the following values to match your application needs.
+         // For more information, see: https://flutter.dev/to/review-gradle-config.
+         minSdk = maxOf(26, flutter.minSdkVersion) // Health Connect requires API 26+
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+index 449e9ed..7ab15fe 100644
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -126,7 +126,7 @@
+         android:required="false" />
+ 
+     <application
+-        android:label="Edge"
++        android:label="HealthE"
+         android:name=".EdgeApplication"
+         android:icon="@mipmap/launcher_icon"
+         android:allowBackup="false"
+diff --git a/ios/Runner/Info.plist b/ios/Runner/Info.plist
+index f2e756b..e7b8352 100644
+--- a/ios/Runner/Info.plist
++++ b/ios/Runner/Info.plist
+@@ -32,7 +32,7 @@
+ 	<key>CFBundleDevelopmentRegion</key>
+ 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+ 	<key>CFBundleDisplayName</key>
+-	<string>Edge</string>
++	<string>HealthE</string>
+ 	<key>CFBundleExecutable</key>
+ 	<string>$(EXECUTABLE_NAME)</string>
+ 	<key>CFBundleIdentifier</key>
+@@ -40,7 +40,7 @@
+ 	<key>CFBundleInfoDictionaryVersion</key>
+ 	<string>6.0</string>
+ 	<key>CFBundleName</key>
+-	<string>OpenStrap Edge</string>
++	<string>HealthE</string>
+ 	<key>CFBundlePackageType</key>
+ 	<string>APPL</string>
+ 	<key>CFBundleShortVersionString</key>
+diff --git a/lib/app.dart b/lib/app.dart
+index f037f33..7a11167 100644
+--- a/lib/app.dart
++++ b/lib/app.dart
+@@ -201,7 +201,7 @@ class _OpenStrapAppState extends State<OpenStrapApp> with WidgetsBindingObserver
+       child: GuideDimScope(controller: _guideRunner.dim, child: MaterialApp(
+       scrollBehavior: const GuideScrollBehavior(),
+       navigatorKey: _navigatorKey,
+-      title: 'OpenStrap',
++      title: 'HealthE',
+       debugShowCheckedModeBanner: false,
+       // The palette is the design system's, the CHOICE is still the user's.
+       theme: buildTheme(Brightness.light),
+diff --git a/lib/ui2/onboarding/splash.dart b/lib/ui2/onboarding/splash.dart
+index a1283b2..c84901b 100644
+--- a/lib/ui2/onboarding/splash.dart
++++ b/lib/ui2/onboarding/splash.dart
+@@ -84,7 +84,7 @@ class _Cover extends StatelessWidget {
+         child: Column(mainAxisSize: MainAxisSize.min, children: [
+           Icon(LucideIcons.activity, size: 44, color: p.on(C.green)),
+           const SizedBox(height: S.x4),
+-          Text('OpenStrap', style: F.t2.copyWith(color: p.ink)),
++          Text('HealthE', style: F.t2.copyWith(color: p.ink)),
+         ]),
+       ),
+     );
+-- 
+2.43.0
+
+
+From 009ba4bf2f143399fc9d20aa263736112c64d32e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 24 Nov 2026 23:03:42 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?Accueil=20:=20anneaux=20mang=C3=A9/br=C3=BB?=
+ =?UTF-8?q?l=C3=A9,=20BPM=20en=20direct,=20=C3=A2ge=20m=C3=A9tabolique?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01DQbQnd14KB4mpH4QspypVg
+---
+ lib/compute/metabolic_age.dart       | 193 ++++++++++++
+ lib/ui2/app_shell.dart               |  10 +
+ lib/ui2/screens/healthe_cards.dart   | 445 +++++++++++++++++++++++++++
+ lib/ui2/screens/home_screen.dart     |  21 ++
+ test/healthe/metabolic_age_test.dart |  65 ++++
+ test/ui2_tokens_test.dart            |   5 +
+ 6 files changed, 739 insertions(+)
+ create mode 100644 lib/compute/metabolic_age.dart
+ create mode 100644 lib/ui2/screens/healthe_cards.dart
+ create mode 100644 test/healthe/metabolic_age_test.dart
+
+diff --git a/lib/compute/metabolic_age.dart b/lib/compute/metabolic_age.dart
+new file mode 100644
+index 0000000..25a6a5c
+--- /dev/null
++++ b/lib/compute/metabolic_age.dart
+@@ -0,0 +1,193 @@
++// HealthE: âge métabolique.
++//
++// An ESTIMATE, and the screen says so. Upstream deleted its "fitness age"
++// because it counted resting HR twice (once directly, once through a VO2max
++// that was k/RHR). This one is built so that cannot happen: every input
++// appears exactly once, each contribution is bounded, and the screen shows the
++// breakdown so the number is never a black box.
++//
++// Start from the age in the profile, then add or remove years for:
++//   · corpulence (BMI from the profile's weight and height)
++//   · resting heart rate      (30-day median)
++//   · HRV, RMSSD vs an age norm (30-day median)
++//   · sleep duration          (30-day mean)
++//   · daily steps             (30-day mean)
++// Each term is capped at ±3 years, the whole adjustment at ±10. A term with
++// fewer than [kMinDays] days of data is left out and listed as missing.
++//
++// The weights are a reasoned heuristic, not a validated model. They follow the
++// direction of the evidence (lower RHR, higher HRV, 7–9 h of sleep, more
++// steps and a BMI of 18.5–25 go with lower all-cause risk) and nothing more.
++
++import 'dart:math' as math;
++
++/// Days of data a term needs before it counts.
++const int kMinDays = 7;
++
++/// How far back the averages reach.
++const int kMetabolicWindowDays = 30;
++
++class MetabolicTerm {
++  const MetabolicTerm(this.key, this.label, this.years, this.detail);
++
++  /// Stable id: bmi, rhr, hrv, sleep, steps.
++  final String key;
++  final String label;
++
++  /// Years added (positive) or removed (negative).
++  final double years;
++
++  /// The measured value behind it, already formatted for the screen.
++  final String detail;
++}
++
++class MetabolicAge {
++  const MetabolicAge({
++    required this.age,
++    required this.value,
++    required this.terms,
++    required this.missing,
++  });
++
++  /// Age from the profile.
++  final int age;
++
++  /// The estimate, in years.
++  final double value;
++
++  final List<MetabolicTerm> terms;
++
++  /// Labels of the inputs that had too little data to count.
++  final List<String> missing;
++
++  double get delta => value - age;
++}
++
++/// The inputs, already reduced to one series of daily values each. Days with
++/// no value are simply absent from the list.
++class MetabolicInputs {
++  const MetabolicInputs({
++    this.age,
++    this.sex,
++    this.weightKg,
++    this.heightCm,
++    this.restingHr = const [],
++    this.rmssd = const [],
++    this.sleepMin = const [],
++    this.steps = const [],
++  });
++
++  final int? age;
++  final String? sex;
++  final double? weightKg, heightCm;
++  final List<double> restingHr, rmssd, sleepMin, steps;
++}
++
++double _clamp(double v, double lim) => v.clamp(-lim, lim).toDouble();
++
++double? _median(List<double> xs) {
++  if (xs.length < kMinDays) return null;
++  final s = [...xs]..sort();
++  final m = s.length ~/ 2;
++  return s.length.isOdd ? s[m] : (s[m - 1] + s[m]) / 2;
++}
++
++double? _mean(List<double> xs) =>
++    xs.length < kMinDays ? null : xs.reduce((a, b) => a + b) / xs.length;
++
++/// Typical RMSSD for an age, in ms. A straight line through published adult
++/// norms (about 43 ms at 25, 28 ms at 45, 15 ms past 60), floored at 15.
++double rmssdNorm(num age) => math.max(15, 62 - 0.75 * age);
++
++/// Years for a BMI. 18.5–25 is neutral; above, half a year per point.
++double bmiYears(double bmi) {
++  if (bmi < 18.5) return 1;
++  if (bmi <= 25) return 0;
++  return _clamp((bmi - 25) * 0.5, 3);
++}
++
++/// Years for a resting HR: neutral at 60 bpm, a quarter year per beat.
++double rhrYears(double rhr) => _clamp((rhr - 60) / 4, 3);
++
++/// Years for an RMSSD: the age whose norm matches it, compared with the real
++/// age, a fifth of the gap.
++double hrvYears(double rmssd, int age) {
++  final hrvAge = (62 - rmssd) / 0.75;
++  return _clamp((hrvAge - age) * 0.2, 3);
++}
++
++/// Years for average sleep, in minutes.
++double sleepYears(double min) {
++  final h = min / 60;
++  if (h < 6) return 2;
++  if (h < 7) return 0.75;
++  if (h <= 9) return 0;
++  return 0.5;
++}
++
++/// Years for average daily steps.
++double stepsYears(double steps) {
++  if (steps < 5000) return 2;
++  if (steps < 7500) return 0.75;
++  if (steps < 10000) return 0;
++  if (steps < 12500) return -1;
++  return -1.5;
++}
++
++/// The estimate, or null when the profile has no age.
++MetabolicAge? metabolicAge(MetabolicInputs i) {
++  final age = i.age;
++  if (age == null || age <= 0) return null;
++  final terms = <MetabolicTerm>[];
++  final missing = <String>[];
++
++  final w = i.weightKg, h = i.heightCm;
++  if (w != null && h != null && w > 0 && h > 0) {
++    final bmi = w / math.pow(h / 100, 2);
++    terms.add(MetabolicTerm('bmi', 'Corpulence (IMC)', bmiYears(bmi),
++        'IMC ${bmi.toStringAsFixed(1)}'));
++  } else {
++    missing.add('Corpulence (poids et taille du profil)');
++  }
++
++  final rhr = _median(i.restingHr);
++  if (rhr != null) {
++    terms.add(MetabolicTerm('rhr', 'FC au repos', rhrYears(rhr),
++        '${rhr.round()} bpm'));
++  } else {
++    missing.add('FC au repos');
++  }
++
++  final hrv = _median(i.rmssd);
++  if (hrv != null) {
++    terms.add(MetabolicTerm('hrv', 'HRV', hrvYears(hrv, age),
++        '${hrv.round()} ms (norme ${rmssdNorm(age).round()} ms)'));
++  } else {
++    missing.add('HRV');
++  }
++
++  final sleep = _mean(i.sleepMin);
++  if (sleep != null) {
++    final hh = sleep ~/ 60, mm = (sleep % 60).round();
++    terms.add(MetabolicTerm('sleep', 'Sommeil', sleepYears(sleep),
++        '${hh}h${mm.toString().padLeft(2, '0')} par nuit'));
++  } else {
++    missing.add('Sommeil');
++  }
++
++  final steps = _mean(i.steps);
++  if (steps != null) {
++    terms.add(MetabolicTerm('steps', 'Pas', stepsYears(steps),
++        '${steps.round()} par jour'));
++  } else {
++    missing.add('Pas');
++  }
++
++  final adj = _clamp(terms.fold(0.0, (a, t) => a + t.years), 10);
++  return MetabolicAge(
++    age: age,
++    value: age + adj,
++    terms: terms,
++    missing: missing,
++  );
++}
+diff --git a/lib/ui2/app_shell.dart b/lib/ui2/app_shell.dart
+index 6d1c9a5..0709916 100644
+--- a/lib/ui2/app_shell.dart
++++ b/lib/ui2/app_shell.dart
+@@ -18,6 +18,13 @@ import '../l10n/app_localizations.dart';
+ import 'grammar.dart';
+ import 'theme.dart';
+ 
++/// HealthE: the tab on screen right now. The tabs live in an [IndexedStack]
++/// that keeps hidden tabs animating, so a card cannot tell from its own
++/// context whether it is visible; this is how the live heart-rate card on
++/// Today knows to release the stream when another tab is shown.
++final ValueNotifier<ShellDomain> visibleShellTab =
++    ValueNotifier(ShellDomain.today);
++
+ /// The four primary destinations, in bar order.
+ enum ShellDomain {
+   today('Today', LucideIcons.house, C.domHome),
+@@ -103,6 +110,7 @@ class _AppShellState extends State<AppShell> {
+   @override
+   void initState() {
+     super.initState();
++    visibleShellTab.value = _current;
+     widget.selection?.addListener(_followSelection);
+   }
+ 
+@@ -162,6 +170,7 @@ class _AppShellState extends State<AppShell> {
+       _current = d;
+       _built.add(d);
+     });
++    visibleShellTab.value = d;
+     if (notify) widget.onSelect?.call(d);
+   }
+ 
+@@ -171,6 +180,7 @@ class _AppShellState extends State<AppShell> {
+       _current = _history.removeLast();
+       _built.add(_current);
+     });
++    visibleShellTab.value = _current;
+     widget.onSelect?.call(_current);
+   }
+ 
+diff --git a/lib/ui2/screens/healthe_cards.dart b/lib/ui2/screens/healthe_cards.dart
+new file mode 100644
+index 0000000..fe30e9b
+--- /dev/null
++++ b/lib/ui2/screens/healthe_cards.dart
+@@ -0,0 +1,445 @@
++// HealthE: three cards on Today.
++//
++//   · EnergyRingsCard  : eaten vs burned, two rings side by side.
++//   · LiveBpmHomeCard  : the heart rate right now, on Today itself.
++//   · MetabolicAgeCard : the estimate from compute/metabolic_age.dart, with a
++//                        screen that shows every term behind it.
++
++import 'package:flutter/material.dart';
++import 'package:lucide_icons_flutter/lucide_icons.dart';
++import 'package:provider/provider.dart';
++
++import '../../compute/metabolic_age.dart';
++import '../../data/db.dart';
++import '../../data/nutrition_store.dart';
++import '../../state/app_state.dart';
++import '../ui2.dart';
++
++String _kcal(double v) {
++  final s = v.round().abs().toString();
++  final b = StringBuffer();
++  for (var i = 0; i < s.length; i++) {
++    if (i > 0 && (s.length - i) % 3 == 0) b.write(' ');
++    b.write(s[i]);
++  }
++  return '${v < 0 ? '-' : ''}$b';
++}
++
++/// Fractions for the two rings: the larger side fills its ring, the other is
++/// drawn to scale, so the gap between the rings IS the balance.
++(double, double) energyFractions(double? eaten, double? burned) {
++  final e = (eaten ?? 0).clamp(0, double.infinity).toDouble();
++  final b = (burned ?? 0).clamp(0, double.infinity).toDouble();
++  final top = e > b ? e : b;
++  if (top <= 0) return (0, 0);
++  return (e / top, b / top);
++}
++
++// ══════════════════ ENERGY ══════════════════
++
++class EnergyRingsCard extends StatefulWidget {
++  const EnergyRingsCard({super.key, required this.day, this.burned});
++
++  /// Local day label, YYYY-MM-DD.
++  final String day;
++
++  /// Total burned so far that day (calories_total), or null.
++  final double? burned;
++
++  @override
++  State<EnergyRingsCard> createState() => _EnergyRingsCardState();
++}
++
++class _EnergyRingsCardState extends State<EnergyRingsCard> {
++  double? _eaten;
++  bool _partial = false;
++
++  @override
++  void initState() {
++    super.initState();
++    _load();
++  }
++
++  @override
++  void didUpdateWidget(EnergyRingsCard old) {
++    super.didUpdateWidget(old);
++    // Home rebuilds with new data after every sync, including a Kcalculator
++    // one, so re-read the day's meals whenever it hands us a new burn too.
++    if (old.day != widget.day || old.burned != widget.burned) _load();
++  }
++
++  Future<void> _load() async {
++    // A card on Home must never break Home: no database (a test, a rebuild
++    // in progress) reads as no meals.
++    List<FoodEntry> entries;
++    try {
++      final db = await LocalDb.instance;
++      entries = await NutritionDb.entriesForDay(db, widget.day);
++    } catch (_) {
++      entries = const [];
++    }
++    final total = rollupDay(widget.day, entries, today: widget.day).kcal;
++    if (!mounted) return;
++    setState(() {
++      _eaten = entries.isEmpty ? null : total.value;
++      _partial = total.isFloor;
++    });
++  }
++
++  @override
++  Widget build(BuildContext c) {
++    final p = P.of(c);
++    final eaten = _eaten, burned = widget.burned;
++    final (fe, fb) = energyFractions(eaten, burned);
++    final balance =
++        eaten != null && burned != null ? eaten - burned : null;
++
++    Widget ring(String label, double? v, double f, Color col, IconData icon) =>
++        Expanded(
++          child: Column(children: [
++            ConstrainedBox(
++              constraints: const BoxConstraints(maxWidth: 120),
++              child: AspectRatio(
++                aspectRatio: 1,
++                child: Stack(alignment: Alignment.center, children: [
++                  CustomPaint(
++                    size: Size.infinite,
++                    painter: Ring(f, p.on(col), p.track,
++                        stroke: 9,
++                        t: animate(c, 1),
++                        solid: v != null,
++                        background: p.card),
++                  ),
++                  Column(mainAxisSize: MainAxisSize.min, children: [
++                    Icon(icon, size: 16, color: p.on(col)),
++                    const SizedBox(height: 2),
++                    FittedBox(
++                      fit: BoxFit.scaleDown,
++                      child: Text(v == null ? '–' : _kcal(v),
++                          style: F.n24.copyWith(color: p.ink)),
++                    ),
++                    Text('kcal', style: F.cap.copyWith(color: p.ink3)),
++                  ]),
++                ]),
++              ),
++            ),
++            const SizedBox(height: S.x2),
++            Text(label, style: F.cap.copyWith(color: p.ink2)),
++          ]),
++        );
++
++    return Surface(
++      semanticLabel: 'Mangé ${eaten == null ? 'rien' : _kcal(eaten)} kcal, '
++          'brûlé ${burned == null ? 'inconnu' : _kcal(burned)} kcal',
++      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
++        Row(children: [
++          ring(_partial ? 'Mangé (au moins)' : 'Mangé', eaten, fe, C.orange,
++              LucideIcons.utensils),
++          const SizedBox(width: S.x4),
++          ring('Brûlé', burned, fb, C.red, LucideIcons.flame),
++        ]),
++        const SizedBox(height: S.x3),
++        Text(
++          balance == null
++              ? (eaten == null
++                  ? 'Aucun repas reçu pour ce jour. Note-les dans Kcalculator.'
++                  : 'Dépense pas encore connue pour ce jour.')
++              : balance >= 0
++                  ? 'Surplus de ${_kcal(balance)} kcal pour l’instant'
++                  : 'Déficit de ${_kcal(-balance)} kcal pour l’instant',
++          textAlign: TextAlign.center,
++          style: F.body.copyWith(
++              color: balance == null ? p.ink3 : p.ink2),
++        ),
++      ]),
++    );
++  }
++}
++
++// ══════════════════ LIVE BPM ══════════════════
++
++/// The live heart rate on Today. It owns the HR stream only while Today is
++/// the tab on screen, nothing is pushed over it and the app is in front:
++/// Today is never disposed, so owning it for the card's whole life would keep
++/// the band streaming all day.
++class LiveBpmHomeCard extends StatefulWidget {
++  const LiveBpmHomeCard({super.key});
++
++  @override
++  State<LiveBpmHomeCard> createState() => _LiveBpmHomeCardState();
++}
++
++class _LiveBpmHomeCardState extends State<LiveBpmHomeCard> {
++  AppState? _app;
++  bool _held = false;
++  bool _routeCurrent = true;
++  late final AppLifecycleListener _life;
++  bool _resumed = true;
++
++  @override
++  void initState() {
++    super.initState();
++    _app = context.read<AppState>();
++    visibleShellTab.addListener(_sync);
++    _life = AppLifecycleListener(onStateChange: (s) {
++      _resumed = s == AppLifecycleState.resumed;
++      _sync();
++    });
++  }
++
++  @override
++  void didChangeDependencies() {
++    super.didChangeDependencies();
++    _routeCurrent = ModalRoute.of(context)?.isCurrent ?? true;
++    _sync();
++  }
++
++  void _sync() {
++    final want = mounted &&
++        _resumed &&
++        _routeCurrent &&
++        visibleShellTab.value == ShellDomain.today;
++    if (want == _held) return;
++    _held = want;
++    if (want) {
++      _app?.retainLiveHrView();
++    } else {
++      _app?.releaseLiveHrView();
++    }
++  }
++
++  @override
++  void dispose() {
++    visibleShellTab.removeListener(_sync);
++    _life.dispose();
++    if (_held) _app?.releaseLiveHrView();
++    _held = false;
++    super.dispose();
++  }
++
++  @override
++  Widget build(BuildContext c) => const LiveHrCard();
++}
++
++// ══════════════════ METABOLIC AGE ══════════════════
++
++/// Reads the profile and the last 30 days of series into [MetabolicInputs].
++Future<MetabolicInputs> loadMetabolicInputs(Map<String, dynamic>? user,
++    {DateTime? now}) async {
++  final n = now ?? DateTime.now();
++  // Calendar arithmetic, not a Duration: DateTime normalises a negative day.
++  final since = DateTime(n.year, n.month, n.day - kMetabolicWindowDays);
++  final cut =
++      '${since.year}-${since.month.toString().padLeft(2, '0')}-${since.day.toString().padLeft(2, '0')}';
++  Future<List<double>> series(String key) async => [
++        for (final r in await LocalDb.metricSeries(key, measuredOnly: true))
++          if ((r['date'] as String? ?? '').compareTo(cut) >= 0 &&
++              r['value'] is num &&
++              (r['value'] as num) > 0)
++            (r['value'] as num).toDouble(),
++      ];
++  return MetabolicInputs(
++    age: (user?['age'] as num?)?.round(),
++    sex: (user?['sex'] as String?)?.toLowerCase(),
++    weightKg: (user?['weight_kg'] as num?)?.toDouble(),
++    heightCm: (user?['height_cm'] as num?)?.toDouble(),
++    restingHr: await series('rhr'),
++    rmssd: await series('rmssd'),
++    sleepMin: await series('tst_min'),
++    steps: await series('steps'),
++  );
++}
++
++String _years(double y) {
++  final a = y.abs();
++  final s = a == a.roundToDouble()
++      ? a.toStringAsFixed(0)
++      : a.toStringAsFixed(1).replaceAll('.', ',');
++  return '${y < 0 ? '−' : '+'}$s an${a >= 2 ? 's' : ''}';
++}
++
++class MetabolicAgeCard extends StatefulWidget {
++  const MetabolicAgeCard({super.key, required this.day});
++
++  /// Only used to reload when Home moves to another day or re-syncs.
++  final String day;
++
++  @override
++  State<MetabolicAgeCard> createState() => _MetabolicAgeCardState();
++}
++
++class _MetabolicAgeCardState extends State<MetabolicAgeCard> {
++  MetabolicAge? _m;
++  bool _loaded = false;
++
++  @override
++  void initState() {
++    super.initState();
++    _load();
++  }
++
++  @override
++  void didUpdateWidget(MetabolicAgeCard old) {
++    super.didUpdateWidget(old);
++    if (old.day != widget.day) _load();
++  }
++
++  Future<void> _load() async {
++    final user = context.read<AppState>().user;
++    MetabolicInputs i;
++    try {
++      i = await loadMetabolicInputs(user);
++    } catch (_) {
++      i = const MetabolicInputs();
++    }
++    if (!mounted) return;
++    setState(() {
++      _m = metabolicAge(i);
++      _loaded = true;
++    });
++  }
++
++  @override
++  Widget build(BuildContext c) {
++    final p = P.of(c);
++    final m = _m;
++    if (!_loaded) return const SizedBox.shrink();
++    if (m == null || m.terms.length < 2) {
++      return Surface(
++        child: Row(children: [
++          Icon(LucideIcons.hourglass, size: 22, color: p.on(C.teal)),
++          const SizedBox(width: S.x3),
++          Expanded(
++            child: Text(
++              m == null
++                  ? 'Âge métabolique : renseigne ton âge dans le profil.'
++                  : 'Âge métabolique : encore $kMinDays jours de port '
++                      'du bracelet pour une première estimation.',
++              style: F.body.copyWith(color: p.ink2),
++            ),
++          ),
++        ]),
++      );
++    }
++    final col = m.delta <= -1
++        ? C.green
++        : m.delta >= 1
++            ? C.orange
++            : C.teal;
++    return Surface(
++      onTap: () => Navigator.of(c).push(MaterialPageRoute<void>(
++          builder: (_) => MetabolicAgeScreen(m: m))),
++      child: Row(children: [
++        Icon(LucideIcons.hourglass, size: 22, color: p.on(col)),
++        const SizedBox(width: S.x3),
++        Expanded(
++          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
++            Text('Âge métabolique', style: F.cap.copyWith(color: p.ink3)),
++            Row(
++              crossAxisAlignment: CrossAxisAlignment.baseline,
++              textBaseline: TextBaseline.alphabetic,
++              children: [
++                Text('${m.value.round()}', style: F.n24.copyWith(color: p.ink)),
++                const SizedBox(width: S.x1),
++                Text('ans', style: F.body.copyWith(color: p.ink3)),
++                const SizedBox(width: S.x2),
++                Flexible(
++                  child: Text('${_years(m.delta)} vs ton âge (${m.age})',
++                      style: F.cap.copyWith(color: p.on(col))),
++                ),
++              ],
++            ),
++          ]),
++        ),
++        Icon(LucideIcons.chevronRight, size: 18, color: p.ink3),
++      ]),
++    );
++  }
++}
++
++class MetabolicAgeScreen extends StatelessWidget {
++  const MetabolicAgeScreen({super.key, required this.m});
++  final MetabolicAge m;
++
++  @override
++  Widget build(BuildContext c) {
++    final p = P.of(c);
++    return Scaffold(
++      backgroundColor: p.bg,
++      body: SafeArea(
++        child: Column(children: [
++          const Padding(
++            padding: EdgeInsets.symmetric(horizontal: S.x4),
++            child: NavBar('Âge métabolique'),
++          ),
++          Expanded(
++            child: ListView(
++              padding: const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x10),
++              children: [
++                Center(
++                  child: Column(children: [
++                    const SizedBox(height: S.x4),
++                    Text('${m.value.round()} ans',
++                        style: F.n48.copyWith(color: p.ink)),
++                    Text('${_years(m.delta)} par rapport à tes ${m.age} ans',
++                        style: F.body.copyWith(color: p.ink2)),
++                  ]),
++                ),
++                Section(
++                  'Ce qui compte',
++                  Surface(
++                    child: Column(children: [
++                      for (final t in m.terms)
++                        Padding(
++                          padding: const EdgeInsets.symmetric(vertical: S.x2),
++                          child: Row(children: [
++                            Expanded(
++                              child: Column(
++                                  crossAxisAlignment: CrossAxisAlignment.start,
++                                  children: [
++                                    Text(t.label,
++                                        style: F.body.copyWith(color: p.ink)),
++                                    Text(t.detail,
++                                        style: F.cap.copyWith(color: p.ink3)),
++                                  ]),
++                            ),
++                            Text(
++                              t.years == 0 ? '0' : _years(t.years),
++                              style: F.head.copyWith(
++                                  color: t.years < 0
++                                      ? p.on(C.green)
++                                      : t.years > 0
++                                          ? p.on(C.orange)
++                                          : p.ink2),
++                            ),
++                          ]),
++                        ),
++                    ]),
++                  ),
++                ),
++                if (m.missing.isNotEmpty) ...[
++                  const SizedBox(height: S.x3),
++                  Text(
++                    'Pas encore assez de données : ${m.missing.join(', ')}.',
++                    style: F.cap.copyWith(color: p.ink3, height: 1.4),
++                  ),
++                ],
++                const SizedBox(height: S.x5),
++                Text(
++                  'C’est une estimation, pas un diagnostic. On part de ton âge, '
++                  'puis chaque mesure des $kMetabolicWindowDays derniers jours '
++                  'ajoute ou retire au plus 3 ans : FC au repos (60 bpm = '
++                  'neutre), HRV comparée à la norme de ton âge, sommeil (7 à 9 h '
++                  '= neutre), pas (7 500 à 10 000 = neutre) et IMC (18,5 à 25 = '
++                  'neutre). Le total est limité à ±10 ans. Une balance avec '
++                  'masse grasse rendra la partie corpulence plus juste.',
++                  style: F.cap.copyWith(color: p.ink3, height: 1.5),
++                ),
++              ],
++            ),
++          ),
++        ]),
++      ),
++    );
++  }
++}
+diff --git a/lib/ui2/screens/home_screen.dart b/lib/ui2/screens/home_screen.dart
+index c458117..34ac5c2 100644
+--- a/lib/ui2/screens/home_screen.dart
++++ b/lib/ui2/screens/home_screen.dart
+@@ -73,6 +73,7 @@ import '../profile/profile.dart';
+ import '../profile/wearable_numbers.dart'
+     show WearableCells, kHomeWearableRows;
+ import '../ui2.dart';
++import 'healthe_cards.dart';
+ import '../guides/help_entry.dart';
+ import 'ai_briefing.dart' show AiBriefingScreen;
+ import 'coach.dart';
+@@ -2667,6 +2668,26 @@ class _HomeScreenState extends State<HomeScreen> with RevisionReload {
+             () => go(c, DayTimelineScreen(day: _day))),
+       ],
+ 
++      // ── HealthE: eaten vs burned, the live pulse, metabolic age ──
++      // On bare days too: live HR and Kcalculator's meals do not wait for a
++      // derive, and a band whose history is held back still streams HR.
++      if (widget.data == null) ...[
++        Section(
++          'Énergie et cœur',
++          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
++            EnergyRingsCard(
++                day: d.dayId ?? _day ?? todayLabel(),
++                burned: d.caloriesTotal.value?.toDouble()),
++            if (isToday) ...[
++              const SizedBox(height: S.x3),
++              const LiveBpmHomeCard(),
++            ],
++            const SizedBox(height: S.x3),
++            MetabolicAgeCard(day: d.dayId ?? _day ?? todayLabel()),
++          ]),
++        ),
++      ],
++
+       // ── the next alarm: a door, same as the one above ──
+       // Only on a bare day: otherwise it is a tile in "At a glance", and the
+       // same alarm twice on one screen is one too many.
+diff --git a/test/healthe/metabolic_age_test.dart b/test/healthe/metabolic_age_test.dart
+new file mode 100644
+index 0000000..291e388
+--- /dev/null
++++ b/test/healthe/metabolic_age_test.dart
+@@ -0,0 +1,65 @@
++import 'package:flutter_test/flutter_test.dart';
++import 'package:openstrap_edge/compute/metabolic_age.dart';
++import 'package:openstrap_edge/ui2/screens/healthe_cards.dart' show energyFractions;
++
++List<double> days(double v, [int n = 14]) => List.filled(n, v);
++
++void main() {
++  test('no age, no estimate', () {
++    expect(metabolicAge(const MetabolicInputs()), isNull);
++  });
++
++  test('neutral inputs give the real age', () {
++    final m = metabolicAge(MetabolicInputs(
++      age: 35,
++      weightKg: 70,
++      heightCm: 178,
++      restingHr: days(60),
++      rmssd: days(rmssdNorm(35).toDouble()),
++      sleepMin: days(480),
++      steps: days(8000),
++    ))!;
++    expect(m.value, closeTo(35, 0.01));
++    expect(m.terms, hasLength(5));
++    expect(m.missing, isEmpty);
++  });
++
++  test('a fit profile reads younger, an unfit one older', () {
++    final fit = metabolicAge(MetabolicInputs(
++      age: 40, weightKg: 72, heightCm: 180,
++      restingHr: days(50), rmssd: days(60), sleepMin: days(470), steps: days(13000),
++    ))!;
++    final unfit = metabolicAge(MetabolicInputs(
++      age: 40, weightKg: 100, heightCm: 175,
++      restingHr: days(75), rmssd: days(18), sleepMin: days(330), steps: days(3000),
++    ))!;
++    expect(fit.value, lessThan(40));
++    expect(unfit.value, greaterThan(40));
++  });
++
++  test('each term is capped at 3 years and the total at 10', () {
++    expect(rhrYears(120), 3);
++    expect(hrvYears(1, 20), 3);
++    expect(bmiYears(60), 3);
++    final m = metabolicAge(MetabolicInputs(
++      age: 30, weightKg: 200, heightCm: 160,
++      restingHr: days(110), rmssd: days(2), sleepMin: days(200), steps: days(100),
++    ))!;
++    expect(m.value, 40);
++  });
++
++  test('fewer than 7 days leaves a term out and lists it', () {
++    final m = metabolicAge(MetabolicInputs(
++      age: 30, restingHr: days(70, 6), steps: days(9000),
++    ))!;
++    expect(m.terms.map((t) => t.key), ['steps']);
++    expect(m.missing, contains('FC au repos'));
++  });
++
++  test('energy rings: the larger side fills its ring', () {
++    expect(energyFractions(2000, 2500), (0.8, 1.0));
++    expect(energyFractions(3000, 2000), (1.0, 2000 / 3000));
++    expect(energyFractions(null, null), (0.0, 0.0));
++    expect(energyFractions(null, 1800), (0.0, 1.0));
++  });
++}
+diff --git a/test/ui2_tokens_test.dart b/test/ui2_tokens_test.dart
+index a720c73..6a548f1 100644
+--- a/test/ui2_tokens_test.dart
++++ b/test/ui2_tokens_test.dart
+@@ -194,6 +194,11 @@ void main() {
+ const _notComponents = {
+   // shell and routing
+   'AppShell', 'Domain', 'GalleryScreen',
++  // HealthE: the Kcalculator settings and metabolic-age screens are routes;
++  // the energy and metabolic-age cards read the database; the live BPM card
++  // owns the HR stream (LiveHrCard, which it wraps, is in the gallery).
++  'KcalculatorSettings', 'MetabolicAgeScreen', 'EnergyRingsCard',
++  'MetabolicAgeCard', 'LiveBpmHomeCard',
+   // WHOOP MG ECG routes: the Heart Screener entry reads the database and
+   // pushes; the capture screen owns a live BLE reading (a gallery case would
+   // start one); the detail screen reads and deletes a reading and routes to
+-- 
+2.43.0
+
